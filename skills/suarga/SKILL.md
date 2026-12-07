@@ -22,7 +22,7 @@ Write to the user in plain language. Talk about results and delivery times, not 
 
 3. **Upload.** Get the recording into Suarga.
    - **In Claude Desktop or claude.ai:** call `open_upload` and give the user the link. They open it on their phone or computer and pick the file. It goes straight to their workspace.
-   - Then call `check_upload` until the file is `ready`, and read its `mediaId`. Wait a few seconds between checks. If the link expires, open a new one.
+   - Then call `check_upload` (same `sessionId`) until `status` is `finished` or `stillUploading` is 0. Use the `mediaId` of each file whose status is `ready`. Wait a few seconds between checks. If the link expires, open a new one.
    - **Only when you have a shell and the file is on your own machine:** use `create_upload_links` and run the command it gives.
    - If the user already uploaded, `list_edits` and `get_edit` show existing work.
 
@@ -53,19 +53,19 @@ Write to the user in plain language. Talk about results and delivery times, not 
    - If `latest.qc` is missing, review the video link with the user as usual.
 
 9. **Review.** Call `send_edit_for_review`.
-   - If the workspace has no client on this account, invite the user themself as the reviewer. They approve with one click from the email.
+   - To invite someone, pass `clientName` and `clientEmail`. If the user has no client for this video, invite the user themself; they approve with one click from the email. Leave both out to send a new version to people who already have the link.
    - You never approve, and you never skip the approval.
 
-10. **Schedule.** After approval, call `schedule_targets` to see where the edit can go, then `schedule_edit` with the account and time.
+10. **Schedule.** After approval, call `schedule_targets` to see the open slots, then `schedule_edit` with `slotId`, that slot's `version` and the post `text`.
     - `schedule_targets` refuses until a client or team member has approved.
-    - YouTube needs `youtube_title` and `made_for_kids`. Always ask the user whether the video is made for kids; never assume.
-    - What you schedule is a draft until a person on the team locks it. You lock it only if the workspace owner turned on locking for this connection, and never on an account the client reviews.
+    - YouTube needs `platformOptions: { youtube_title, made_for_kids }`. Always ask the user whether the video is made for kids; never assume.
+    - What you schedule is a draft until a person on the team locks it. Tell the user it is waiting for their lock.
 
 ## Matching a reference video
 
 When the user says "make it like this video":
 1. Call `match_reference` with the `url` (or the `mediaId` of an uploaded clip).
-2. Poll until it returns a `referenceId` with the closest style and knob values.
+2. The first call returns a `referenceId` with status `measuring`. Call `match_reference` again with only that `referenceId` until it is done (about a minute). The answer gives the closest style, taste knobs and a brand accent colour.
 3. Then run the normal flow with that style. Set those knob values before the plan.
 
 Say which style it matched and that the cut follows its timing and rhythm. It does not copy the other video's content.
