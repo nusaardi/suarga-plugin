@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "suarga": { "type": "http", "url": "https://api.suarga.app/mcp" }
+  }
+}

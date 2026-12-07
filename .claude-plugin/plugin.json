@@ -1,0 +1,25 @@
+{
+  "name": "suarga",
+  "description": "Turn a recording you made into a finished short in your style, send it to your client for review, and put it on your posting schedule.",
+  "author": {
+    "name": "Suarga",
+    "url": "https://suarga.app"
+  },
+  "homepage": "https://suarga.app",
+  "repository": "https://github.com/nusaardi/suarga-plugin",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "shorts",
+    "reels",
+    "editing",
+    "social media",
+    "scheduling"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://suarga.app/docs/",
+  "supportUrl": "mailto:support@suarga.app",
+  "privacyPolicyUrl": "https://suarga.app/legal/privacy/",
+  "termsOfServiceUrl": "https://suarga.app/legal/terms/",
+  "version": "0.1.0"
+}
