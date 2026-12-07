@@ -9,7 +9,7 @@
       "name": "suarga",
       "source": "./",
       "description": "Turn a recording you made into a finished short in your style, send it to your client for review, and put it on your posting schedule.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "description": "Turn your recordings into finished shorts and schedule them."

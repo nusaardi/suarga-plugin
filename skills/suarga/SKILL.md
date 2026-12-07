@@ -46,11 +46,11 @@ Write to the user in plain language. Talk about results and delivery times, not 
    - Poll `get_edit` until `latest.url` appears, then share the link.
 
 8. **Check the result.** When `get_edit` shows `latest.qc`, read it before sharing.
-   - `qc: "pass"`: share it.
-   - `qc: "fix"`: each item in `reasons` has a time `t`, a `rule` and a `detail`. Items with `fix: true` are mechanical problems such as blank frames, a frozen frame, text over the face, a cut-off caption, or a level that is too loud or too quiet.
-   - On a fix: adjust the plan or knobs at those times, render once more, and tell the user what you changed.
+   - `latest.qc.verdict: "pass"`: share it.
+   - `latest.qc.verdict: "fix"`: each item in `reasons` has a time `t`, a `rule` and a `detail`. Items with `fix: true` are mechanical problems such as blank frames, a frozen frame, text over the face, a cut-off caption, or a level that is too loud or too quiet.
+   - On a fix: adjust the plan or knobs at those times, render once more, and tell the user what you changed. A render that fixes a `"fix"` result does not use another video from the allowance.
    - Items with `kind: "style"` are notes on how far the cut is from the style. Mention them, but they do not block.
-   - If `latest.qc` is missing, review the video link with the user as usual.
+   - If `latest.qc` is `null` or missing, review the video link with the user as usual.
 
 9. **Review.** Call `send_edit_for_review`.
    - To invite someone, pass `clientName` and `clientEmail`. If the user has no client for this video, invite the user themself; they approve with one click from the email. Leave both out to send a new version to people who already have the link.
